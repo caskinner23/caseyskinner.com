@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>/* Some Android browsers (Samsung Internet) recolor light pages themselves. If that is happening, use the site's own dark design instead. */
+(function(){try{var r=document.documentElement;if(matchMedia("(prefers-color-scheme: dark)").matches)return;var p=document.createElement("div");p.style.cssText="display:none;background-color:canvas;color-scheme:light";r.appendChild(p);var c=getComputedStyle(p).backgroundColor;r.removeChild(p);if(c&&c!=="rgb(255, 255, 255)")r.setAttribute("data-theme","dark")}catch(e){}})()</script>
 <title>Unpaid items &amp; auction autopay — Casey Skinner</title>
 <meta name="description" content="Buyers who win auctions and never pay cost sellers time and money. I led the research behind eBay&#x27;s auction autopay: making the commitment clear to buyers, and catching a combined-shipping risk that changed the launch plan.">
 <meta property="og:title" content="Unpaid items &amp; auction autopay — Casey Skinner">
@@ -11,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Gaegu:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Cpath d=%27M24 5v38M7.5 13.5l33 21M8 35l32.5-21M6 24h36%27 stroke=%27%232c6aa0%27 stroke-width=%276%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../css/styles.css?v=1798683800">
+<link rel="stylesheet" href="../css/styles.css?v=1798686000">
 <script>try{localStorage.removeItem("theme")}catch(e){}</script>
 </head>
 <body>
@@ -82,6 +85,6 @@
   <div class="fine"><span>© <span data-year></span> Casey Skinner</span><a href="../index.html#contact">Say hello</a></div>
 </footer>
 <script src="../js/protected.js?v=1798668200"></script>
-<script src="../js/main.js?v=1798668200" defer></script>
+<script src="../js/main.js?v=1798686000" defer></script>
 </body>
 </html>

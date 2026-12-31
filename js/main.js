@@ -172,6 +172,30 @@
     el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
   }
 
+  // touch: a sideways swipe, or a short press and hold, picks the picture up; a quick swipe up or down still scrolls the page
+  function touchDraggable(el, onStart, onMove) {
+    let start = null, active = false, given = false, hold = 0;
+    const pick = () => { if (active || given || !start) return; active = true; onStart(); el.classList.add("dragging"); };
+    const stop = () => { clearTimeout(hold); start = null; active = given = false; el.classList.remove("dragging"); };
+    el.addEventListener("contextmenu", (e) => { if (start) e.preventDefault(); });
+    el.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) { stop(); return; }
+      const t = e.touches[0]; start = { ...pct(t), cx: t.clientX, cy: t.clientY };
+      hold = setTimeout(pick, 160);
+    }, { passive: true });
+    el.addEventListener("touchmove", (e) => {
+      if (!start || given) return;
+      const t = e.touches[0], mx = Math.abs(t.clientX - start.cx), my = Math.abs(t.clientY - start.cy);
+      if (!active) {
+        if (Math.max(mx, my) < 6) return;
+        if (mx >= my) pick(); else { given = true; clearTimeout(hold); return; }
+      }
+      if (e.cancelable) e.preventDefault();
+      const p = pct(t); onMove(p.x - start.x, p.y - start.y);
+    }, { passive: false });
+    el.addEventListener("touchend", stop); el.addEventListener("touchcancel", stop);
+  }
+
   // pins: move on their own (mouse and touch)
   pins.forEach((pin, i) => {
     let from;
@@ -180,19 +204,22 @@
     }, true);
   });
 
-  // collages + polaroid: the whole group moves (mouse/pen only, so phones can still scroll past the board)
+  // collages + polaroid: the whole group moves together (mouse, pen or touch)
   nodes.forEach((node) => {
     const i = +node.dataset.i, n = nodes.indexOf(node), t = tags.findIndex((g) => +g.dataset.i === i);
     let from;
-    draggable(node, () => {
+    const lift = () => {
       from = { node: { ...nodePos[n] }, tag: t >= 0 ? { ...tagPos[t] } : null, pin: { ...pos[i] } };
       z += 1; node.style.zIndex = z; if (t >= 0) tags[t].style.zIndex = z;
-    }, (dx, dy) => {
+    };
+    const move = (dx, dy) => {
       dx = clamp(dx, -from.node.x - 12, 88 - from.node.x); dy = clamp(dy, -from.node.y - 8, 90 - from.node.y);
       nodePos[n] = { x: from.node.x + dx, y: from.node.y + dy }; set(node, nodePos[n]);
       if (t >= 0) { tagPos[t] = { x: from.tag.x + dx, y: from.tag.y + dy }; set(tags[t], tagPos[t]); }
       pos[i] = { x: from.pin.x + dx, y: from.pin.y + dy }; set(pins[i], pos[i]); redraw(i);
-    }, false);
+    };
+    draggable(node, lift, move, false);
+    touchDraggable(node, lift, move);
   });
 
   const reset = board.querySelector("[data-board-reset]");

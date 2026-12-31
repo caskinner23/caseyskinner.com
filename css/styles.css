@@ -1338,3 +1338,15 @@ img.b-pin { width: 6%; }
 @media (max-height: 760px) { .unlock-stat { padding: .8rem 1rem; } .unlock-stat strong { font-size: 2.3rem; } .unlock-stat span { font-size: 1.05rem; } }
 .unlock-art img { width: min(78%, max(250px, calc(100dvh - 475px))); }
 .unlock-stat { z-index: 1; }
+
+/* the site has its own light and dark designs: ask browsers not to recolor either one */
+:root { color-scheme: only light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: only dark; } }
+:root[data-theme="dark"] { color-scheme: only dark; }
+
+/* board on touch screens: swipe sideways or press and hold to pick a picture up; a quick swipe up or down still scrolls */
+.board .b-node { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.board .b-node img { -webkit-user-drag: none; -webkit-touch-callout: none; pointer-events: none; }
+.board .b-node.dragging img { filter: drop-shadow(0 10px 14px rgba(40,24,14,.25)) drop-shadow(0 24px 30px rgba(40,24,14,.18)); }
+@media (hover: hover) and (pointer: fine) { .board .b-node { touch-action: none; } }
+.board .b-pin::before { content: ""; position: absolute; left: 50%; top: 0; width: 32px; height: 32px; transform: translate(-50%, -50%); }
