@@ -1331,3 +1331,4 @@ img.b-pin { width: 6%; }
   .nav .access-pill [data-access-label] { display: inline; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-width: 350px) { .nav { gap: .5rem; padding-left: .85rem; } }
+.post-more { position: relative; z-index: 2; align-self: flex-start; }
