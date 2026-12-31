@@ -1324,3 +1324,10 @@ img.b-pin { width: 6%; }
   .nav .access-pill [data-access-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-width: 760px) { .nav .nav-links .btn-pill { padding-inline: 1.3rem; margin: .4rem 0 .6rem; } }
+
+/* phones of every size: the access button is just the lock, so the menu button always fits */
+@media (max-width: 600px) {
+  .nav .access-pill { padding: 0; width: 2.75rem; justify-content: center; flex: none; }
+  .nav .access-pill [data-access-label] { display: inline; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 350px) { .nav { gap: .5rem; padding-left: .85rem; } }
