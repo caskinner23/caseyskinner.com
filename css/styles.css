@@ -1350,3 +1350,41 @@ img.b-pin { width: 6%; }
 .board .b-node.dragging img { filter: drop-shadow(0 10px 14px rgba(40,24,14,.25)) drop-shadow(0 24px 30px rgba(40,24,14,.18)); }
 @media (hover: hover) and (pointer: fine) { .board .b-node { touch-action: none; } }
 .board .b-pin::before { content: ""; position: absolute; left: 50%; top: 0; width: 32px; height: 32px; transform: translate(-50%, -50%); }
+
+/* ===== Samsung Internet (html.samsung) =====
+   In dark mode it repaints flat colors and text itself, and a page can neither stop nor detect that. It only dims pictures,
+   so the colored surfaces are paper pictures here. In light mode this looks the same as every other browser. */
+.samsung { --paper: #f8f0ea; --drop: 0 1px 1px rgba(40,24,14,.1); --shadow-note: 0 1px 1px rgba(40,24,14,.1); }
+.samsung body { background-image: url(../assets/img/sm-dots.png); background-size: 88px 88px; background-position: 50% 0; }
+.samsung body::before { display: none; }
+.samsung .stat:nth-child(1), .samsung .service:nth-child(2), .samsung .pile-card:nth-child(2), .samsung .lens-product,
+.samsung .work-card:nth-child(1) .art, .samsung .work-card:nth-child(6) .art, .samsung .unlock-art { background-image: url(../assets/img/sm-n1.webp); background-size: 420px; }
+.samsung .stat:nth-child(2), .samsung .service:nth-child(1), .samsung .pile-card:nth-child(1), .samsung .lens-research,
+.samsung .work-card:nth-child(2) .art, .samsung .work-card:nth-child(5) .art { background-image: url(../assets/img/sm-n2.webp); background-size: 420px; }
+.samsung .stat:nth-child(3), .samsung .service:nth-child(3), .samsung .pile-card:nth-child(3), .samsung .lens-marketing,
+.samsung .work-card:nth-child(3) .art { background-image: url(../assets/img/sm-n4.webp); background-size: 420px; }
+.samsung .stat:nth-child(4), .samsung .services.four .service:nth-child(4), .samsung .pile-card:nth-child(4),
+.samsung .work-card:nth-child(4) .art { background-image: url(../assets/img/sm-n3.webp); background-size: 420px; }
+.samsung .pile.three .pile-card:nth-child(1) { background-image: none; }
+.samsung .btn-pill.solid, .samsung .access-pill:not(.open) { background-image: url(../assets/img/sm-accent.webp); background-size: 420px; background-position: center; }
+/* labels and the polaroid caption are part of the picture, so dark ink stays dark on white paper */
+.samsung .board .b-tag { color: transparent; }
+.samsung .board .b-tag-design { background-image: url(../assets/img/sm-tag-design.webp); }
+.samsung .board .b-tag-marketing { background-image: url(../assets/img/sm-tag-marketing.webp); }
+.samsung .board .b-tag-research { background-image: url(../assets/img/sm-tag-research.webp); }
+.samsung .board .b-tag-product { background-image: url(../assets/img/sm-tag-product.webp); }
+.samsung .board .b-tag-eng { background-image: url(../assets/img/sm-tag-eng.webp); }
+.samsung .b-casey .b-cap { visibility: hidden; }
+.samsung .b-casey img { content: url(../assets/img/sm-casey.webp); }
+/* speech bubbles: a flat bubble shape that follows the text color, with the drawn bubble laid lightly on top */
+.samsung .word .bubble-photo::after { opacity: .45; filter: none; }
+.samsung .word .bubble-photo-wrap { position: relative; isolation: isolate; }
+.samsung .word .bubble-photo-wrap::before { content: ""; position: absolute; inset: 0; z-index: -1; background-color: #ece8e0;
+  -webkit-mask: url(../assets/img/u-bubble-round.webp) center / 100% 100% no-repeat; mask: url(../assets/img/u-bubble-round.webp) center / 100% 100% no-repeat; }
+.samsung .words-lane:first-child .word:nth-child(even) .bubble-photo-wrap::before,
+.samsung .words-lane:last-child .word:nth-child(odd) .bubble-photo-wrap::before { transform: scaleX(-1); }
+
+/* board hint: its own line below the pictures, always on top, clear of the window edge */
+.board .board-hint { z-index: 10003; bottom: -2.4rem; }
+.board { margin-bottom: 3rem; }
+@media (min-width: 861px) { .board .board-hint { right: clamp(16px, 4vw, 56px); bottom: -2.6rem; } }

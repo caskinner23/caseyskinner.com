@@ -213,7 +213,8 @@
       z += 1; node.style.zIndex = z; if (t >= 0) tags[t].style.zIndex = z;
     };
     const move = (dx, dy) => {
-      dx = clamp(dx, -from.node.x - 12, 88 - from.node.x); dy = clamp(dy, -from.node.y - 8, 90 - from.node.y);
+      dx = clamp(dx, -from.node.x - 12, 88 - from.node.x); const low = 100 - node.offsetHeight / board.offsetWidth * 100;   // keep pictures off the line below the board
+      dy = clamp(dy, -from.node.y - 8, Math.max(home.nodes[n].y, low) - from.node.y);
       nodePos[n] = { x: from.node.x + dx, y: from.node.y + dy }; set(node, nodePos[n]);
       if (t >= 0) { tagPos[t] = { x: from.tag.x + dx, y: from.tag.y + dy }; set(tags[t], tagPos[t]); }
       pos[i] = { x: from.pin.x + dx, y: from.pin.y + dy }; set(pins[i], pos[i]); redraw(i);
