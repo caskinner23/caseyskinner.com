@@ -1332,3 +1332,9 @@ img.b-pin { width: 6%; }
 }
 @media (max-width: 350px) { .nav { gap: .5rem; padding-left: .85rem; } }
 .post-more { position: relative; z-index: 2; align-self: flex-start; }
+
+/* password page: a second note at the top right, balancing the 35M note at the bottom left */
+.unlock-stat.top { left: auto; right: clamp(1.5rem, 4vw, 3rem); bottom: auto; top: clamp(1.75rem, 4vw, 3rem); max-width: 19rem; transform: rotate(2.2deg); }
+@media (max-height: 760px) { .unlock-stat { padding: .8rem 1rem; } .unlock-stat strong { font-size: 2.3rem; } .unlock-stat span { font-size: 1.05rem; } }
+.unlock-art img { width: min(78%, max(250px, calc(100dvh - 475px))); }
+.unlock-stat { z-index: 1; }
